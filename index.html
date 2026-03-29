@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Luxe | Premium Smartphones</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #e6dace;
+            --accent-green: #0d3b2e;
+            --white: #ffffff;
+            --soft-pink: #f1b3b3;
+            --soft-orange: #e19d71;
+            --blob-color: #f2e6d5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--accent-green);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 6%;
+            position: relative;
+            z-index: 100;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-icons span {
+            background: var(--accent-green);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .social-icons span:hover { opacity: 0.8; transform: scale(1.1); }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--accent-green);
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 28px;
+            letter-spacing: -1px;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            align-items: center;
+            padding: 0 6% 0 6%;
+            height: calc(100vh - 100px);
+            position: relative;
+        }
+
+        /* Left Side: Image with Organic Mask */
+        .image-wrapper {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-mask {
+            width: 90%;
+            height: 85%;
+            background-color: #ccc; /* fallback */
+            /* This creates the tall organic shape */
+            border-radius: 50% 50% 10% 10% / 40% 40% 0% 0%;
+            overflow: hidden;
+            position: relative;
+            z-index: 5;
+        }
+
+        .image-mask img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.1);
+        }
+
+        /* Right Side: Text */
+        .content {
+            padding-left: 60px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .content h1 {
+            font-size: 90px;
+            font-weight: 900;
+            line-height: 0.85;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .content h2 {
+            font-size: 34px;
+            font-weight: 300;
+            letter-spacing: 6px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .content p {
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 500px;
+            margin-bottom: 35px;
+            opacity: 0.8;
+        }
+
+        .btn-shop {
+            background-color: var(--accent-green);
+            color: white;
+            padding: 18px 55px;
+            border: none;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .btn-shop:hover {
+            padding-left: 70px;
+            padding-right: 40px;
+            background-color: #1a4d3f;
+        }
+
+        /* Background Decorations */
+        .big-blob {
+            position: absolute;
+            top: 50%;
+            right: -5%;
+            transform: translateY(-50%);
+            width: 60%;
+            height: 70%;
+            background: var(--blob-color);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            z-index: 1;
+        }
+
+        .leaves-container {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 400px;
+            height: 300px;
+            z-index: 15;
+            pointer-events: none;
+        }
+
+        .leaf {
+            position: absolute;
+            bottom: -20px;
+            border-radius: 100% 0% 100% 0%;
+        }
+
+        .leaf-1 { right: 280px; width: 80px; height: 180px; background: var(--soft-orange); transform: rotate(-15deg); }
+        .leaf-2 { right: 180px; width: 90px; height: 220px; background: var(--accent-green); transform: rotate(-5deg); }
+        .leaf-3 { right: 80px; width: 70px; height: 140px; background: var(--soft-pink); transform: rotate(10deg); }
+        .leaf-4 { right: -20px; width: 80px; height: 160px; background: var(--accent-green); transform: rotate(20deg); }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .content h1 { font-size: 60px; }
+            .hero { grid-template-columns: 1fr; height: auto; padding-top: 50px; }
+            .image-mask { height: 400px; width: 300px; }
+            .content { padding-left: 0; text-align: center; margin-top: 40px; }
+            .content p { margin: 0 auto 30px auto; }
+            .big-blob { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">LOGO</div>
+        <ul class="nav-links">
+            <li><a href="index.html" style="border-bottom: 2px solid var(--accent-green);">HOME</a></li>
+            <li><a href="shop.html">SHOP</a></li>
+            <li><a href="brands.html">BRANDS</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="big-blob"></div>
+
+        <div class="image-wrapper">
+            <div class="image-mask">
+                <img src="https://images.unsplash.com/photo-1601784551446-20c9e07cdbab?q=80&w=1000&auto=format&fit=crop" alt="Latest Smartphone">
+            </div>
+        </div>
+
+        <div class="content">
+            <h1>ONLINE<br>SHOPPING</h1>
+            <h2>LATEST MODELS ONLY</h2>
+            <p>Discover the next generation of mobile excellence. We curate only the most powerful, sleek, and innovative devices for your lifestyle. Elevate your connection today.</p>
+            <button class="btn-shop">SHOP NOW</button>
+        </div>
+
+        <div class="leaves-container">
+            <div class="leaf leaf-1"></div>
+            <div class="leaf leaf-2"></div>
+            <div class="leaf leaf-3"></div>
+            <div class="leaf leaf-4"></div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth floating animation for the image
+        const img = document.querySelector('.image-mask img');
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+            img.style.transform = `scale(1.1) translate(${moveX}px, ${moveY}px)`;
+        });
+
+        // Simple button hover log
+        document.querySelector('.btn-shop').addEventListener('click', () => {
+            console.log("Navigating to store...");
+        });
+    </script>
+</body>
+</html>
